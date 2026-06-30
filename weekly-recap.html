@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Weekly Recap</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --accent:    #0066CC;
+      --accent-lt: #E8F1FB;
+      --text:      #1D1D1F;
+      --subtext:   #6E6E73;
+      --border:    #D2D2D7;
+      --bg:        #FFFFFF;
+      --tag-bg:    #F5F5F7;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: #F0F0F5;
+      color: var(--text);
+      padding: 48px 24px;
+    }
+
+    .page {
+      width: 794px;          /* A4 / Letter width at 96dpi */
+      margin: 0 auto;
+      background: var(--bg);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 8px 40px rgba(0,0,0,.12);
+    }
+
+    /* ── HEADER ─────────────────────────────── */
+    .header {
+      background: var(--accent);
+      padding: 36px 48px 28px;
+      color: #fff;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+    }
+    .header-left h1 {
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: -.5px;
+      line-height: 1.1;
+    }
+    .header-left p {
+      font-size: 13px;
+      font-weight: 400;
+      opacity: .75;
+      margin-top: 4px;
+    }
+    .header-right {
+      text-align: right;
+    }
+    .header-right .week-badge {
+      background: rgba(255,255,255,.2);
+      border: 1px solid rgba(255,255,255,.35);
+      border-radius: 100px;
+      padding: 4px 14px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: .5px;
+      text-transform: uppercase;
+      display: inline-block;
+      margin-bottom: 6px;
+    }
+    .header-right .date-range {
+      font-size: 13px;
+      opacity: .75;
+      display: block;
+    }
+
+    /* ── SUMMARY BAR ─────────────────────────── */
+    .summary-bar {
+      background: var(--accent-lt);
+      border-bottom: 1px solid #C8DCEF;
+      padding: 14px 48px;
+      display: flex;
+      gap: 32px;
+    }
+    .summary-stat {
+      display: flex;
+      flex-direction: column;
+    }
+    .summary-stat .num {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--accent);
+      line-height: 1;
+    }
+    .summary-stat .label {
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--subtext);
+      text-transform: uppercase;
+      letter-spacing: .5px;
+      margin-top: 2px;
+    }
+    .summary-divider {
+      width: 1px;
+      background: #C8DCEF;
+      align-self: stretch;
+    }
+
+    /* ── BODY ────────────────────────────────── */
+    .body {
+      padding: 36px 48px 48px;
+    }
+
+    /* ── SECTION ─────────────────────────────── */
+    .section {
+      margin-bottom: 36px;
+    }
+    .section-title {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+      color: var(--subtext);
+      margin-bottom: 16px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    /* ── PROJECT CARD ────────────────────────── */
+    .project-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px 24px;
+      margin-bottom: 12px;
+      background: #FAFAFA;
+      page-break-inside: avoid;
+    }
+    .project-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+    .project-name {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text);
+    }
+    .status-badge {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 100px;
+      white-space: nowrap;
+    }
+    .status-on-track       { background: #E3F6EC; color: #1A7A45; }
+    .status-in-progress    { background: #FFF5E0; color: #A05E00; }
+    .status-at-risk        { background: #FDECEA; color: #C0392B; }
+    .status-completed      { background: #E8F1FB; color: #0066CC; }
+    .status-near-complete  { background: #EEF7EE; color: #2E7D32; }
+    .status-scheduling     { background: #F3EEFF; color: #6A1FA0; }
+
+    /* ── BULLET UPDATES ──────────────────────── */
+    .updates {
+      list-style: none;
+      padding: 0;
+    }
+    .updates li {
+      font-size: 13.5px;
+      color: #3A3A3C;
+      line-height: 1.55;
+      padding: 4px 0 4px 20px;
+      position: relative;
+    }
+    .updates li::before {
+      content: '';
+      position: absolute;
+      left: 5px;
+      top: 12px;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    /* ── REFERENCE IMAGE PLACEHOLDER ─────────── */
+    .img-drop-zone {
+      margin-top: 18px;
+      width: 100%;
+      height: 340px;
+      border: 2px solid var(--border);
+      border-radius: 10px;
+      background: var(--tag-bg);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+    .img-drop-zone .drop-icon {
+      font-size: 28px;
+      opacity: .35;
+    }
+    .img-drop-zone .drop-label {
+      font-size: 12px;
+      color: var(--subtext);
+      font-weight: 500;
+    }
+
+    /* ── NOTES SECTION ───────────────────────── */
+    .notes-box {
+      background: #FFFBF0;
+      border: 1px solid #F0E0A0;
+      border-radius: 12px;
+      padding: 18px 22px;
+    }
+    .notes-box p {
+      font-size: 13.5px;
+      color: #4A4000;
+      line-height: 1.6;
+    }
+
+    /* ── FOOTER ──────────────────────────────── */
+    .footer {
+      border-top: 1px solid var(--border);
+      padding: 16px 48px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--tag-bg);
+    }
+    .footer-left {
+      font-size: 12px;
+      color: var(--subtext);
+      font-weight: 500;
+    }
+    .footer-right {
+      font-size: 12px;
+      color: var(--subtext);
+    }
+
+    /* ── PRINT ───────────────────────────────── */
+    @media print {
+      body { background: #fff; padding: 0; }
+      .page {
+        width: 100%;
+        border-radius: 0;
+        box-shadow: none;
+      }
+    }
+  </style>
+</head>
+<body>
+<div class="page">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="header-left">
+      <h1>Weekly Recap</h1>
+      <p>Louis Schiavone</p>
+    </div>
+    <div class="header-right">
+      <span class="week-badge">Week 26</span>
+      <span class="date-range">June 23 – 27, 2026</span>
+    </div>
+  </div>
+
+  <!-- BODY -->
+  <div class="body">
+
+    <!-- OPEN PROJECTS -->
+    <div class="section">
+      <div class="section-title">Open Projects &amp; Updates</div>
+
+      <!-- LAX05 -->
+      <div class="project-card">
+        <div class="project-header">
+          <span class="project-name">LAX05 Enhancements</span>
+          <span class="status-badge status-near-complete">Near Completion</span>
+        </div>
+        <ul class="updates">
+          <li>Was on-site at LAX05 all-day Wednesday & half-day Thursday to transform the space — making it more functional & efficient, but also making it feel more like Apple.</li>
+          <li>The overall transformation was significant & have heard positive feedback from the entire crew.</li>
+          <li>Not only the support space, but also helped design & execute the HMU/wardrobe area & trainer stretch area on-set.</li>
+          <li>Tying up a few loose ends in the support space, but overall really happy with the way it turned out.</li>
+          <li>Getting looped in with the building manager to push along outstanding items in the support space, including HVAC issues, a sewage smell, and patching & painting damaged walls.</li>
+        </ul>
+      </div>
+
+      <!-- CU25B -->
+      <div class="project-card">
+        <div class="project-header">
+          <span class="project-name">CU25B Site Visit & Checklist</span>
+          <span class="status-badge status-in-progress">In Progress</span>
+        </div>
+        <ul class="updates">
+          <li>Met with Brian, Eric, Daniel, & Daniela (from the facilities side) to look at CU25B & work through a long list of open items in the new space — some of which need to be addressed by facilities, 3rd party vendors & RE&D.</li>
+          <li>I'm working with Daniela to make the right connections & ensure these items are completed correctly & as soon as possible. Below is a high-level list of outstanding items for visibility.</li>
+          <li><strong>Audio Bays:</strong> Lighting controls need rezoning & spot/diffuse lighting requires independent control. Discussing wiring with Jessica & Cary. Wall monitors to be adjusted by ENG if needed.</li>
+          <li><strong>Doors:</strong> Both main & side entrance doors are restricted by installed stops, preventing full opening & locking. WTs submitted for Erick & Vortex for replacement parts & adjustments.</li>
+          <li><strong>JAB Conference Room:</strong> Outstanding items include ACVN connectivity, light control panel mounting, airflow reduction, sound leakage through the rear wall & a difficult conference room door. WTs in progress with Bulmaro, Mario & Vortex.</li>
+          <li><strong>Seating & Furniture:</strong> Four additional Aeron chairs needed for the Open Office area. No power distribution or data connectivity at the open area conference table. Exploring a power box addition or table swap with Jen.</li>
+          <li><strong>HVAC:</strong> Ductwork seams need to be sealed throughout. WT submitted for ACCO.</li>
+        </ul>
+      </div>
+
+      <!-- Allied Universal -->
+      <div class="project-card">
+        <div class="project-header">
+          <span class="project-name">Allied Universal Security Q4 Change Order</span>
+          <span class="status-badge status-in-progress">In Progress</span>
+        </div>
+        <ul class="updates">
+          <li>Our facilities vendors have been working with procurement to negotiate new rates with Allied Universal all year. We initially only submitted a PR for Q1 & Q2 due to these negotiations.</li>
+          <li>A change order for Q3 has been submitted & we plan to submit another for Q4. This plan was approved by Chris Money Roberts & communicated to Jay.</li>
+          <li>Pushing facilities to come back with an updated PR for Q4 so we can get the change order process started — hoping to have it rolling down the approval chain by the beginning of next week.</li>
+          <li>Might be worth me sending a note to Julz so she's aware. Happy to discuss.</li>
+        </ul>
+      </div>
+
+      <!-- HIIT Mats -->
+      <div class="project-card">
+        <div class="project-header">
+          <span class="project-name">JW Stage HIIT Mats & Marimba Pilates Mat</span>
+          <span class="status-badge status-near-complete">Near Completion</span>
+        </div>
+        <ul class="updates">
+          <li>The production team recently requested new HIIT mats for the stage. The order has been received from Gorilla Mat & is currently with our fabricator to apply the non-slip material.</li>
+          <li>Hoping to have them on-set by end of next week.</li>
+        </ul>
+      </div>
+
+      <!-- Fitness EQ -->
+      <div class="project-card">
+        <div class="project-header">
+          <span class="project-name">Fitness EQ Maintenance</span>
+          <span class="status-badge status-scheduling">Scheduling</span>
+        </div>
+        <ul class="updates">
+          <li>Working with all fitness vendors to schedule preventative maintenance on treads, rowers & exercise bikes on both the JW Stage & in the CDS. Looking to get this scheduled within the next two weeks depending on vendor availability.</li>
+        </ul>
+      </div>
+
+      <!-- Tour Process -->
+      <div class="project-card">
+        <div class="project-header">
+          <span class="project-name">Tour Process Updates</span>
+          <span class="status-badge status-near-complete">Near Completion</span>
+        </div>
+        <ul class="updates">
+          <li>Reviewed Aoife's most recent updates to the Keynote deck & provided a lot of feedback. It's beginning to feel like it's in a good spot & we are looking at ways to streamline the standard tour as much as possible to lighten the lift on everyone.</li>
+          <li>Time scheduled with leadership this coming Monday to review.</li>
+        </ul>
+      </div>
+
+      <!-- OO Seating -->
+      <div class="project-card">
+        <div class="project-header">
+          <span class="project-name">OO Seating Request (Content Team)</span>
+          <span class="status-badge status-in-progress">In Progress</span>
+        </div>
+        <ul class="updates">
+          <li>As discussed, received a request from CeCe for 3 more content desks in the OO. Collected her justification via email & will present to leadership on Thursday 7/2.</li>
+          <li>We can come to a collective decision before communicating back to content.</li>
+        </ul>
+      </div>
+
+      <!-- Ops Coordinator Staffing -->
+      <div class="project-card">
+        <div class="project-header">
+          <span class="project-name">Operations Coordinator Staffing</span>
+          <span class="status-badge status-near-complete">Near Completion</span>
+        </div>
+        <ul class="updates">
+          <li>Interviews took place with both Robyn & Gina — neither is a confirmed option.</li>
+          <li>Sheila interviewed Aurora & confirmed she will be a good fit for the temporary role while we explore the CE conversion & full-time contractor path.</li>
+          <li>Meeting with Carina on Monday to review the step-by-step onboarding process with Magnit to get this process rolling & Aurora onboarded as soon as possible.</li>
+        </ul>
+      </div>
+
+    </div>
+
+  </div><!-- /body -->
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <span class="footer-left">Louis Schiavone · Weekly Recap</span>
+    <span class="footer-right">Week of June 23 – 27, 2026</span>
+  </div>
+
+</div><!-- /page -->
+</body>
+</html>
